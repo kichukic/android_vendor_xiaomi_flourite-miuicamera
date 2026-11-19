@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: Apache-2.0
+// AI-free app-only compatibility. Inherits the parent MiCamera namespace.
+soong_config_module_type {
+    name: "flourite_miuicamera_leica_genrule",
+    module_type: "genrule",
+    config_namespace: "flourite_miuicamera",
+    bool_variables: ["experimental_leica"],
+    properties: ["enabled"],
+}
+
+flourite_miuicamera_leica_genrule {
+    name: "MiuiCamera-flourite-leica-apk",
+    enabled: false,
+    soong_config_variables: {
+        experimental_leica: {
+            enabled: true,
+        },
+    },
+    srcs: [
+        "proprietary/MiuiCamera-leica.apk.part00",
+        "proprietary/MiuiCamera-leica.apk.part01",
+        "proprietary/MiuiCamera-leica.apk.part02",
+    ],
+    out: ["MiuiCamera-leica.apk"],
+    cmd: "cat $(in) > $(out)",
+}
