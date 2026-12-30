@@ -3,8 +3,7 @@
 MiCamera6.8.002230.0 with the local Flourite r18 adaptation: r17 CN-only telephoto
 selection and a restored adaptive custom lens icon, retaining r14 capture fixes.
 CN telephoto AF at2.5x/3x remains unresolved; this update does not fix focus.
-Native
-components from OS3.0.308.0.WPRMIXM. Place this repository at
+The external native components come from OS4.0.1.0.XPRMIXM. Place this repository at
 `vendor/xiaomi/flourite-miuicamera`, with the matching device companion.
 
 The product selects the local Leica payload by default. Its three binary
@@ -24,10 +23,10 @@ without a runtime overlay. All eleven DEX and49 bundled libraries remain
 identical to r17. The only differences from r17 are one new adaptive wrapper,
 its appended resource entry and the application icon reference. The original
 foreground PNGs retain their exact bytes; no donor resource package is relinked.
-AF, post-processing, HALs and Global lens routing are unchanged. Old payloads
+The r18 APK retains the previous AF and Global lens routing. Old payloads
 are preserved locally for rollback before staging; provenance includes the
 known AF issue and the CN routing scope.
 
-Native libraries are Flourite's coherent Global308 baseline, not flagship
-donor HALs. The APK's own49 bundled libraries remain untouched. Proprietary
-files remain subject to their respective owners' terms.
+The external libraries use the Flourite Global HyperOS 4 baseline.
+The 49 libraries inside the APK remain unchanged. Proprietary files remain
+subject to their respective owners' terms.
